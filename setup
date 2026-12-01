@@ -5,34 +5,20 @@ sudo pacman -Syu --needed --noconfirm \
 	greetd greetd-tuigreet \
 	mako libnotify \
 	pipewire pipewire-pulse wireplumber \
-	playerctl \
 	fuzzel \
 	grim slurp \
+	vim \
+	git \
 	swayimg mpv \
 	foot \
 	nnn \
-	chromium \
+	firefox \
 	anki \
 	telegram-desktop \
 	htop \
 	xdg-desktop-portal xdg-desktop-portal-wlr
 
-sudo pacman --remove \
-    git \
-    base-devel \
-    gcc \
-    gdb \
-    clang \
-    make \
-    valgrind \
-    cppcheck \
-    man-db \
-    man-pages \
-    ninja \
-    meson
+sudo pacman -Syu curl xz
+curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install | bash -s -- --daemon
 
-git clone https://aur.archlinux.org/paru.git
-cd paru
-makepkg -si --noconfirm
-
-paru -Sy brave-origin-bin
+sudo reboot
