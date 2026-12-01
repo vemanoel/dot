@@ -34,4 +34,4 @@ mv {foot,fuzzel,sway} $HOME/.config
 
 sudo systemctl enable greetd.service
 
-sudo reboot
+# sudo reboot
