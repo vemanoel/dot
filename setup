@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+
+sudo pacman -Syu --needed --noconfirm \
+	sway swaybg \
+	greetd greetd-tuigreet \
+	mako libnotify \
+	pipewire pipewire-pulse wireplumber \
+	playerctl \
+	fuzzel \
+	grim slurp \
+	swayimg mpv \
+	foot \
+	nnn \
+	chromium \
+	anki \
+	telegram-desktop \
+	htop \
+	xdg-desktop-portal xdg-desktop-portal-wlr
+
+sudo pacman --remove \
+    git \
+    base-devel \
+    gcc \
+    gdb \
+    clang \
+    make \
+    valgrind \
+    cppcheck \
+    man-db \
+    man-pages \
+    ninja \
+    meson
+
+git clone https://aur.archlinux.org/paru.git
+cd paru
+makepkg -si --noconfirm
+
+paru -Sy brave-origin-bin
