@@ -28,6 +28,7 @@ sudo mv {greetd,tuigreet} /etc
 rm -rf $HOME/{.bashrc,.inputrc}
 mv {.bashrc,.inputrc} $HOME
 
+mkdir -p $HOME/.config
 rm -rf $HOME/.config/{foot,fuzzel,sway}
 mv {foot,fuzzel,sway} $HOME/.config
 
