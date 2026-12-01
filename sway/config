@@ -33,6 +33,8 @@ exec dbus-update-activation-environment --systemd DISPLAY SWAYSOCK XDG_CURRENT_D
 
 floating_modifier $mod normal
 
+bindsym --whole-window button2 nop
+
 bindsym $mod+Return exec foot
 
 bindsym $mod+d exec env XDG_DATA_DIRS=$HOME/.config/fuzzel fuzzel
