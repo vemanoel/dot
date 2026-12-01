@@ -108,4 +108,6 @@ bar {
 
 exec mako
 
+exec wlsunset -S 04:00 -s 19:00 -t 4200
+
 include /etc/sway/config.d/*
