@@ -1,5 +1,5 @@
 [Desktop Entry]
 Type=Application
-Name=htop
+Name=vim
 Exec=foot -e vim
-Terminal=true
+Terminal=false
