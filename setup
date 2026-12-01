@@ -22,8 +22,8 @@ sudo pacman -Syu --needed --noconfirm \
 	podman podman-compose \
 	xdg-desktop-portal xdg-desktop-portal-wlr
 
-sudo rm -rf /etc/{greetd,tuigreet}
-sudo mv {greetd,tuigreet} /etc
+sudo rm -rf /etc/{firefox,greetd,tuigreet}
+sudo mv {firefox,greetd,tuigreet} /etc
 
 rm -rf $HOME/{.XCompose,.bashrc,.inputrc}
 mv {.XCompose,.bashrc,.inputrc} $HOME
