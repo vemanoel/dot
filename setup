@@ -21,6 +21,9 @@ sudo pacman -Syu --needed --noconfirm \
 sudo pacman -Syu curl xz
 curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install | bash -s -- --daemon
 
+sudo rm -rf /etc/{greetd,tuigreet}
+sudo mv {greetd,tuigreet} /etc
+
 sudo systemctl enable greetd.service
 
 sudo reboot
