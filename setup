@@ -19,16 +19,17 @@ sudo pacman -Syu --needed --noconfirm \
 	anki \
 	telegram-desktop \
 	htop \
+	podman podman-compose \
 	xdg-desktop-portal xdg-desktop-portal-wlr
-
-sudo pacman -Syu curl xz
-curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install | bash -s -- --daemon
-
-sudo rm -rf $HOME/.config/{sway}
-sudo mv {sway} $HOME/.config
 
 sudo rm -rf /etc/{greetd,tuigreet}
 sudo mv {greetd,tuigreet} /etc
+
+rm -rf $HOME/{.bashrc,.inputrc}
+mv {.bashrc,.inputrc} $HOME
+
+rm -rf $HOME/.config/{foot,fuzzel,sway}
+mv {foot,fuzzel,sway} $HOME/.config
 
 sudo systemctl enable greetd.service
 
