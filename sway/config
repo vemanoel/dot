@@ -32,10 +32,6 @@ exec mako
 
 exec wlsunset -S 05:00 -s 19:00 -t 4200
 
-exec systemctl --user set-environment XDG_CURRENT_DESKTOP=sway
-exec systemctl --user import-environment DISPLAY SWAYSOCK WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
-exec dbus-update-activation-environment --systemd DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP=sway WAYLAND_DISPLAY
-
 default_border pixel 2
 focus_follows_mouse no
 floating_modifier $mod normal
@@ -111,3 +107,5 @@ mode "resize" {
 
 bindsym $mod+Shift+s exec grim
 bindsym $mod+s exec bash -ce 'grim -g $(slurp) screenshot.png'
+
+include /etc/sway/config.d/*
