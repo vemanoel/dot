@@ -1,5 +1,5 @@
 [Desktop Entry]
 Type=Application
 Name=telegram
-Exec=/usr/bin/Telegram
+Exec=Telegram
 Terminal=false
