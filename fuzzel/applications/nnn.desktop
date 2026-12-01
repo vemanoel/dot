@@ -1,5 +1,5 @@
 [Desktop Entry]
 Type=Application
-Name=htop
+Name=nnn
 Exec=foot -e nnn
 Terminal=false
