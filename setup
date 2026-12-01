@@ -4,6 +4,8 @@ sudo pacman -Syu --needed --noconfirm \
 	sway swaybg \
 	greetd greetd-tuigreet \
 	mako libnotify \
+	wlsunset \
+	playerctl \
 	pipewire pipewire-pulse wireplumber \
 	fuzzel \
 	grim slurp \
