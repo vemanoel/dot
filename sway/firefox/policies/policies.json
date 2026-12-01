@@ -1,0 +1,40 @@
+{
+  "policies": {
+    "DisableFirefoxAccounts": true,
+    "GenerativeAI": {
+      "Enabled": false,
+      "Chatbot": false,
+      "LinkPreviews": false,
+      "TabGroups": false,
+      "SmartWindow": false,
+      "Locked": true
+    },
+    "DisableAppUpdate": true,
+    "Homepage": {
+      "URL": "about:blank",
+      "StartPage": "none",
+      "Locked": true
+    },
+    "SearchEngines": {
+      "Default": "Google"
+    },
+    "PictureInPicture": {
+      "Type": "boolean",
+      "Enabled": false,
+      "Locked": true
+    },
+    "ExtensionSettings": {
+      "uBOLiteRedux@raymondhill.net": {
+        "installation_mode": "force_installed",
+        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin-lite/latest.xpi"
+      }
+    },
+    "Preferences": {
+      "browser.uidensity": {
+        "Type": "number",
+        "Value": 1,
+        "Status": "locked"
+      }
+    }
+  }
+}
