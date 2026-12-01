@@ -1,5 +1,5 @@
 [Desktop Entry]
 Type=Application
 Name=anki
-Exec=/usr/bin/anki
+Exec=anki
 Terminal=false
