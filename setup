@@ -25,8 +25,8 @@ sudo pacman -Syu --needed --noconfirm \
 sudo rm -rf /etc/{greetd,tuigreet}
 sudo mv {greetd,tuigreet} /etc
 
-rm -rf $HOME/{.bashrc,.inputrc}
-mv {.bashrc,.inputrc} $HOME
+rm -rf $HOME/{.XCompose,.bashrc,.inputrc}
+mv {.XCompose,.bashrc,.inputrc} $HOME
 
 mkdir -p $HOME/.config
 rm -rf $HOME/.config/{foot,fuzzel,sway}
