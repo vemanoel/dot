@@ -11,6 +11,18 @@ smart_gaps on
 output * mode 1920x1080@75Hz
 output * bg #000000 solid_color
 
+font pango:Fira Code Regular 10
+
+bar {
+	font pango:Fira Code Regular 9
+	position top
+	colors {
+		statusline #ffffff
+		background #323232
+		inactive_workspace #32323200 #32323200 #5c5c5c
+	}
+}
+
 exec mako
 
 exec wlsunset -S 05:00 -s 19:00 -t 4200
@@ -89,13 +101,4 @@ mode "resize" {
 }
 
 bindsym $mod+Shift+s exec grim
-bindsym $mod+s exec bash -ce 'grim -g $(slurp) screenshot.png' 
-
-bar {
-	position top
-	colors {
-		statusline #ffffff
-		background #323232
-		inactive_workspace #32323200 #32323200 #5c5c5c
-	}
-}
+bindsym $mod+s exec bash -ce 'grim -g $(slurp) screenshot.png'
