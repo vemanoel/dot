@@ -29,8 +29,8 @@ rm -rf $HOME/{.XCompose,.bashrc,.inputrc}
 mv {.XCompose,.bashrc,.inputrc} $HOME
 
 mkdir -p $HOME/.config
-rm -rf $HOME/.config/{foot,fuzzel,sway}
-mv {foot,fuzzel,sway} $HOME/.config
+rm -rf $HOME/.config/{foot,fuzzel,sway,vim}
+mv {foot,fuzzel,sway,vim} $HOME/.config
 
 sudo systemctl enable greetd.service
 
