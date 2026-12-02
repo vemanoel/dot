@@ -38,14 +38,14 @@ exec mako
 
 exec wlsunset -S 05:00 -s 19:00 -t 4200
 
+gaps top 0
 gaps inner 5
 gaps outer 2
-gaps top 0
+smart_gaps off
 
 focus_wrapping no
 
 hide_edge_borders smart
-smart_gaps off
 smart_borders on
 
 default_border pixel 2
