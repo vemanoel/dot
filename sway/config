@@ -4,13 +4,15 @@ set $down j
 set $up k
 set $right l
 
+set $font JetBrains Mono NL
+
 set $light_gray #A0A0A0
 set $white #FFFFFF
 set $transparent #00000000
 
 bar {
 	mode dock
-	font pango:JetBrains Mono NL Regular 9
+	font pango:$font Regular 9
 	height 18
 	position top
 	colors {
@@ -21,10 +23,10 @@ bar {
 	}
 }
 
+font pango:$font Regular 10
+
 output * mode 1920x1080@75Hz
 output * bg #3D3D3D solid_color
-
-font pango:JetBrains Mono NL Regular 10
 
 input * {
     xkb_layout "us"
