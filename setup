@@ -21,7 +21,7 @@ sudo pacman -Syu --needed --noconfirm \
 	anki \
 	telegram-desktop \
 	htop \
-	xdg-desktop-portal xdg-desktop-portal-wlr
+	xdg-desktop-portal xdg-desktop-portal-wlr xdg-desktop-portal-gtk
 
 sudo rm -rf /etc/{firefox,greetd,tuigreet}
 sudo mv {firefox,greetd,tuigreet} /etc
