@@ -9,8 +9,9 @@ set $white #FFFFFF
 set $transparent #00000000
 
 bar {
-	font pango:JetBrains Mono NL Regular 10
-	height 19
+	mode dock
+	font pango:JetBrains Mono NL Regular 9
+	height 18
 	position top
 	colors {
 		statusline $white
