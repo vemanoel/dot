@@ -20,7 +20,6 @@ sudo pacman -Syu --needed --noconfirm \
 	anki \
 	telegram-desktop \
 	htop \
-	podman podman-compose \
 	xdg-desktop-portal xdg-desktop-portal-wlr
 
 sudo rm -rf /etc/{firefox,greetd,tuigreet}
