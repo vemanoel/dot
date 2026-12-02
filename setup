@@ -36,7 +36,4 @@ sudo systemctl enable greetd.service
 
 sudo timedatectl set-timezone America/Sao_Paulo
 
-chsh -s /bin/bash
-sudo useradd -D -s /bin/bash
-
 # sudo reboot
