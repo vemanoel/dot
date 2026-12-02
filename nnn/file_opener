@@ -1,9 +1,6 @@
 #!/usr/bin/env bash
 
-path=$1
-mime=$(file -b --mime-type $path)
-
-case $mime in
+case $(file -b --mime-type $1) in
     application/json | \
     application/toml | \
     application/yaml | \
@@ -17,7 +14,7 @@ case $mime in
     text/x-scheme | \
     text/markdown | \
     inode/x-empty)
-        vim $path
+        vim $1
         ;;
 
     image/avif | \
@@ -30,7 +27,7 @@ case $mime in
     image/pjpeg | \
     image/webp | \
     image/x-icon)
-        swayimg $path &
+        swayimg $1 &
         ;;
 
     application/mp4 | \
@@ -39,6 +36,6 @@ case $mime in
     audio/ogg | \
     audio/x-mpegurl | \
     audio/opus)
-        mpv $path &
+        mpv $1 &
         ;;
 esac
