@@ -16,6 +16,7 @@ sudo pacman -Syu --needed --noconfirm \
 	nnn \
 	ttf-fira-code \
 	noto-fonts-emoji \
+	bc \
 	firefox \
 	anki \
 	telegram-desktop \
