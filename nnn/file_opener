@@ -1,1 +1,44 @@
 #!/usr/bin/env bash
+
+path=$1
+mime=$(file -b --mime-type $path)
+
+case $mime in
+    application/json | \
+    application/toml | \
+    application/yaml | \
+    application/xml | \
+    application/x-sh | \
+    application/x-shellscript | \
+    text/plain | \
+    text/x-c | \
+    text/x-go | \
+    text/x-rust | \
+    text/x-scheme | \
+    text/markdown | \
+    inode/x-empty)
+        vim $path
+        ;;
+
+    image/avif | \
+    image/png | \
+    image/jpeg | \
+    image/svg+xml | \
+    image/heic | \
+    image/heif | \
+    image/gif | \
+    image/pjpeg | \
+    image/webp | \
+    image/x-icon)
+        swayimg $path &
+        ;;
+
+    application/mp4 | \
+    audio/mp4 | \
+    audio/mpeg | \
+    audio/ogg | \
+    audio/x-mpegurl | \
+    audio/opus)
+        mpv $path &
+        ;;
+esac
