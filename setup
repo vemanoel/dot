@@ -14,8 +14,7 @@ sudo pacman -Syu --needed --noconfirm \
 	swayimg mpv \
 	foot \
 	nnn \
-	ttf-fira-code \
-	noto-fonts-emoji \
+	ttf-jetbrains-mono \
 	bc \
 	firefox \
 	anki \
