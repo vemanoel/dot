@@ -9,26 +9,27 @@ set $right l
 set $font Fira Code
 
 set $white #FFFFFF
+set $dark_gray #363A3F
 set $light_gray #A0A0A0
-set $transparent #00000000
+set $almost_black #272A2D
 
 bar {
 	mode dock
 	font pango:$font Regular 10
-	height 20
+	height 21
 	position top
 	colors {
 		statusline $white
-		background $transparent
-		focused_workspace $transparent $transparent $white
-		inactive_workspace $transparent $transparent $light_gray
+		background $almost_black
+		focused_workspace $almost_black $almost_black $white
+		inactive_workspace $almost_black $almost_black $light_gray
 	}
 }
 
 font pango:$font Regular 10
 
 output * mode 1920x1080@75Hz
-output * bg #3D3D3D solid_color
+output * bg $dark_gray solid_color
 
 input * {
     xkb_layout "us"
