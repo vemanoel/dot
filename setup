@@ -34,4 +34,6 @@ mv {foot,fuzzel,sway} $HOME/.config
 
 sudo systemctl enable greetd.service
 
+sudo timedatectl set-timezone America/Sao_Paulo
+
 # sudo reboot
