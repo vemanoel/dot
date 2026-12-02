@@ -35,3 +35,5 @@ let &t_SI .= "\e[2 q"
 let &t_SR .= "\e[2 q"
 let &t_EI .= "\e[2 q"
 let &t_te .= "\e[0 q"
+
+autocmd BufWritePre * let b:view = winsaveview() | %s/\s\+$//e | call winrestview(b:view)
