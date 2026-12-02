@@ -4,10 +4,6 @@ set $down j
 set $up k
 set $right l
 
-gaps inner 8
-gaps outer 4
-smart_gaps on
-
 output * mode 1920x1080@75Hz
 output * bg #000000 solid_color
 
