@@ -36,4 +36,10 @@ let &t_SR .= "\e[2 q"
 let &t_EI .= "\e[2 q"
 let &t_te .= "\e[0 q"
 
-autocmd BufWritePre * let b:view = winsaveview() | %s/\s\+$//e | call winrestview(b:view)
+function! TrimTrailingWhitespace()
+    let l:view = winsaveview()
+    %s/\s\+$//e
+    call winrestview(l:view)
+endfunction
+
+autocmd BufWritePre * call TrimTrailingWhitespace()
