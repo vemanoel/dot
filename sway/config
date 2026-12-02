@@ -4,25 +4,35 @@ set $down j
 set $up k
 set $right l
 
-output * mode 1920x1080@75Hz
-output * bg #000000 solid_color
-
-font pango:JetBrains Mono NL Regular 10
+set $light_gray #A0A0A0
+set $white #FFFFFF
+set $transparent #00000000
 
 bar {
-	font pango:JetBrains Mono NL Regular 9
+	font pango:JetBrains Mono NL Regular 10
 	height 19
 	position top
 	colors {
-		statusline #ffffff
-		background #323232
-		inactive_workspace #32323200 #32323200 #5c5c5c
+		statusline $white
+		background $transparent
+		focused_workspace $transparent $transparent $white
+		inactive_workspace $transparent $transparent $light_gray
 	}
 }
+
+output * mode 1920x1080@75Hz
+output * bg #3D3D3D solid_color
+
+font pango:JetBrains Mono NL Regular 10
 
 input * {
     xkb_layout "us"
     xkb_variant "intl"
+}
+
+input type:keyboard {
+    repeat_delay 200
+    repeat_rate 50
 }
 
 exec mako
@@ -41,9 +51,9 @@ bindsym $mod+d exec env XDG_DATA_DIRS=$HOME/.config/fuzzel fuzzel
 
 bindsym $mod+Shift+e exec swaynag -t warning -m 'Do you really want to exit?' -B 'Yes' 'swaymsg exit' -B 'No' ''
 
-bindsym $mod+Shift+m exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle 
-bindsym $mod+Shift+d exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- 
-bindsym $mod+Shift+i exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ --limit 0.50
+bindsym $mod+Shift+m exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym $mod+Shift+d exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym $mod+Shift+i exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+
 
 bindsym $mod+Shift+q kill
 
