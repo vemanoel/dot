@@ -14,6 +14,16 @@ set shiftwidth=4
 set shiftwidth=4
 set softtabstop=4
 
+set laststatus=2
+set statusline=%f\ %m
+
+set autoindent
+set nostartofline
+filetype indent on
+
+set list
+set listchars=tab:│\ ,leadmultispace:│\ \ \ 
+
 syntax enable
 set background=dark
 colorscheme retrobox
