@@ -1,5 +1,5 @@
 [Desktop Entry]
 Type=Application
-Name=browser
+Name=firefox
 Exec=firefox
 Terminal=false
