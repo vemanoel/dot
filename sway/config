@@ -39,7 +39,7 @@ exec mako
 exec wlsunset -S 05:00 -s 19:00 -t 4200
 
 gaps inner 5
-gaps outer 5
+gaps outer 2
 gaps top 0
 
 focus_wrapping no
