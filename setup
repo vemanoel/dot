@@ -33,6 +33,8 @@ mkdir -p $HOME/.config
 rm -rf $HOME/.config/{foot,fuzzel,nnn,sway,vim}
 mv {foot,fuzzel,nnn,sway,vim} $HOME/.config
 
+chmod +x $HOME/.config/nnn/plugins/*
+
 sudo systemctl enable greetd.service
 
 sudo timedatectl set-timezone America/Sao_Paulo
