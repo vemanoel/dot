@@ -6,23 +6,29 @@ set $down j
 set $up k
 set $right l
 
-output * mode 1920x1080@75Hz
-output * bg #3D3D3D solid_color
+set $font Fira Code
 
-font pango:JetBrains Mono NL Regular 10
+set $white #FFFFFF
+set $light_gray #A0A0A0
+set $transparent #00000000
 
 bar {
 	mode dock
-	font pango:JetBrains Mono NL Regular 9
-	height 19
+	font pango:$font Regular 10
+	height 20
 	position top
 	colors {
-		statusline #FFFFFF
-		background #FFFFFF00
-		focused_workspace #00000000 #00000000 #FFFFFF
-		inactive_workspace #00000000 #00000000 #A0A0A0
+		statusline $white
+		background $transparent
+		focused_workspace $transparent $transparent $white
+		inactive_workspace $transparent $transparent $light_gray
 	}
 }
+
+font pango:$font Regular 10
+
+output * mode 1920x1080@75Hz
+output * bg #3D3D3D solid_color
 
 input * {
     xkb_layout "us"
