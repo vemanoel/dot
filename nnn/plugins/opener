@@ -19,4 +19,7 @@ case $(file -b --mime-type $1) in
     application/mp4 | audio/*)
         mpv $1 &
         ;;
+
+    application/pdf | application/epub+zip)
+        firefox $1
 esac
