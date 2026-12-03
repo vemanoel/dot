@@ -127,8 +127,8 @@ bindsym $mod+d exec env XDG_DATA_DIRS=$HOME/.config/fuzzel fuzzel
 
 bindsym $mod+BackSpace exec swaynag -t warning -m 'Do you really want to exit?' -s 'Cancel' -B 'Yes' 'swaymsg exit'
 
-bindsym $mod+$alt+0 exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
-bindsym $mod+$alt+minus exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
-bindsym $mod+$alt+equal exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ --limit 0.50
+bindsym $mod+Shift+0 exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym $mod+Shift+minus exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym $mod+Shift+equal exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ --limit 0.50
 
 include /etc/sway/config.d/*
