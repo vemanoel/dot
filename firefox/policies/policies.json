@@ -5,7 +5,7 @@
     "DisableRemoteImprovements": true,
     "DisableAccounts": true,
     "DisableFirefoxStudies": true,
-    "DisableTelemetry": true
+    "DisableTelemetry": true,
     "DisableFirefoxScreenshots": true,
     "DisableSetDesktopBackground": true,
     "DisplayBookmarksToolbar": "newtab",
