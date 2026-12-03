@@ -50,13 +50,16 @@ gaps inner 5
 gaps outer 2
 smart_gaps off
 
-focus_wrapping no
+workspace_layout tabbed
 
-hide_edge_borders smart
+focus_wrapping no
+focus_follows_mouse no
+
 smart_borders on
+hide_edge_borders smart
 
 default_border pixel 2
-focus_follows_mouse no
+
 floating_modifier $mod inverse
 
 bindsym --whole-window button2 nop
@@ -65,7 +68,7 @@ bindsym $mod+Return exec foot
 
 bindsym $mod+d exec env XDG_DATA_DIRS=$HOME/.config/fuzzel fuzzel
 
-bindsym $mod+Shift+e exec swaynag -t warning -m 'Do you really want to exit?' -B 'Yes' 'swaymsg exit' -B 'No' ''
+bindsym $md+Shift+e exec swaynag -t warning -m 'Do you relly want to exit?' -B 'Yes' 'swaymsg exit' -B 'No' ''
 
 bindsym $mod+Shift+m exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
 bindsym $mod+Shift+d exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
