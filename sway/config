@@ -11,7 +11,6 @@ set $white #FFFFFF
 set $dark_gray #363A3F
 set $light_gray #A0A0A0
 set $almost_black #272A2D
-set $transparent #00000000
 
 set $font_name Fira Code
 
@@ -25,8 +24,8 @@ bar {
 	colors {
 		statusline $white
 		background $almost_black
-		focused_workspace $transparent $transparent $white
-		inactive_workspace $transparent $transparent $light_gray
+		focused_workspace $almost_black $almost_black $white
+		inactive_workspace $almost_black $almost_black $light_gray
 	}
 }
 
@@ -126,7 +125,7 @@ bindsym $mod+Return exec foot
 
 bindsym $mod+d exec env XDG_DATA_DIRS=$HOME/.config/fuzzel fuzzel
 
-bindsym $mod+BackSpace exec swaynag -t warning -m 'Do you really want to exit?' -B 'Yes' 'swaymsg exit' -B 'No' ''
+bindsym $mod+BackSpace exec swaynag -t warning -m 'Do you really want to exit?' -s 'Cancel' -B 'Yes' 'swaymsg exit'
 
 bindsym $mod+$alt+0 exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
 bindsym $mod+$alt+equal exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+
