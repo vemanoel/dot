@@ -1,6 +1,18 @@
 {
   "policies": {
-    "DisableFirefoxAccounts": true,
+    "DownloadDirectory": "${home}/Downloads/firefox",
+    "PromptForDownloadLocation": false,
+    "DisableRemoteImprovements": true,
+    "DisableAccounts": true,
+    "DisableFirefoxStudies": true,
+    "DisableTelemetry": true
+    "DisableFirefoxScreenshots": true,
+    "DisableSetDesktopBackground": true,
+    "DisplayBookmarksToolbar": "newtab",
+    "DisplayMenuBar": "never",
+    "OfferToSaveLogins": false,
+    "PasswordManagerEnabled": false,
+    "SearchSuggestEnabled": false,
     "GenerativeAI": {
       "Enabled": false,
       "Chatbot": false,
@@ -9,7 +21,34 @@
       "SmartWindow": false,
       "Locked": true
     },
+    "ClearOnShutdown": {
+      "CookiesAndStorage": false,
+      "Cache": true,
+      "FormData": true,
+      "SiteSettings": false,
+      "BrowsingHistoryAndDownloads": false
+    },
+    "CrashReportsSubmit": {
+      "Enabled": false
+    },
     "DisableAppUpdate": true,
+    "BackgroundAppUpdate": false,
+    "SkipTermsOfUse": true,
+    "FirefoxHome": {
+      "Locked": true,
+      "Search": false,
+      "TopSites": false,
+      "SponsoredTopSites": false,
+      "Highlights": false,
+      "Pocket": false,
+      "Stories": false,
+      "SponsoredPocket": false,
+      "SponsoredStories": false,
+      "Snippets": false,
+      "Widgets": {
+        "Enabled": false
+      }
+    },
     "Homepage": {
       "URL": "about:blank",
       "StartPage": "none",
@@ -22,6 +61,70 @@
       "Type": "boolean",
       "Enabled": false,
       "Locked": true
+    },
+    "Handlers": {
+      "extensions": {
+        "mp4": {
+          "action": "useHelperApp",
+          "ask": false,
+          "handlers": [
+            {
+              "name": "mpv",
+              "path": "/usr/bin/mpv"
+            }
+          ]
+        },
+        "webm": {
+          "action": "useHelperApp",
+          "ask": false,
+          "handlers": [
+            {
+              "name": "mpv",
+              "path": "/usr/bin/mpv"
+            }
+          ]
+        },
+        "webp": {
+          "action": "useHelperApp",
+          "ask": false,
+          "handlers": [
+            {
+              "name": "swayimg",
+              "path": "/usr/bin/swayimg"
+            }
+          ]
+        },
+        "jpg": {
+          "action": "useHelperApp",
+          "ask": false,
+          "handlers": [
+            {
+              "name": "swayimg",
+              "path": "/usr/bin/swayimg"
+            }
+          ]
+        },
+        "jpeg": {
+          "action": "useHelperApp",
+          "ask": false,
+          "handlers": [
+            {
+              "name": "swayimg",
+              "path": "/usr/bin/swayimg"
+            }
+          ]
+        },
+        "png": {
+          "action": "useHelperApp",
+          "ask": false,
+          "handlers": [
+            {
+              "name": "swayimg",
+              "path": "/usr/bin/swayimg"
+            }
+          ]
+        }
+      }
     },
     "ExtensionSettings": {
       "uBOLiteRedux@raymondhill.net": {
@@ -48,6 +151,11 @@
       "extensions.activeThemeID": {
         "Type": "string",
         "Value": "firefox-compact-dark@mozilla.org",
+        "Status": "locked"
+      },
+      "browser.translations.automaticallyPopup": {
+        "Type": "boolean",
+        "Value": false,
         "Status": "locked"
       }
     }
