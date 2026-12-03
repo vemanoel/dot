@@ -39,9 +39,9 @@ workspace_layout tabbed
 focus_wrapping no
 focus_follows_mouse no
 
-smart_borders on
+smart_borders off
 default_border pixel 1
-hide_edge_borders smart
+hide_edge_borders none
 
 floating_modifier $mod inverse
 
