@@ -1,41 +1,22 @@
 #!/usr/bin/env bash
 
 case $(file -b --mime-type $1) in
-    application/json | \
+    text/* | \
+    inode/x-empty | \
+    application/*json | \
+    application/*yaml | \
+    application/*xml | \
     application/toml | \
-    application/yaml | \
-    application/xml | \
     application/x-sh | \
-    application/x-shellscript | \
-    text/plain | \
-    text/x-c | \
-    text/x-go | \
-    text/x-rust | \
-    text/x-scheme | \
-    text/markdown | \
-    inode/x-empty)
+    application/x-shellscript)
         vim $1
         ;;
 
-    image/avif | \
-    image/png | \
-    image/jpeg | \
-    image/svg+xml | \
-    image/heic | \
-    image/heif | \
-    image/gif | \
-    image/pjpeg | \
-    image/webp | \
-    image/x-icon)
+    image/*)
         swayimg $1 &
         ;;
 
-    application/mp4 | \
-    audio/mp4 | \
-    audio/mpeg | \
-    audio/ogg | \
-    audio/x-mpegurl | \
-    audio/opus)
+    application/mp4 | audio/*)
         mpv $1 &
         ;;
 esac
