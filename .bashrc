@@ -5,5 +5,5 @@ alias v='vim'
 PS1='[\u@\h \W]\$ '
 
 export NNN_OPTS='H'
-export NNN_COPIER=$HOME/.config/nnn/plugins/copier
+export NNN_PLUG='y:copier'
 export NNN_OPENER=$HOME/.config/nnn/plugins/opener
