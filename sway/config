@@ -123,7 +123,7 @@ bindsym $mod+s exec bash -ce 'grim -g $(slurp) screenshot.png'
 
 bindsym $mod+Return exec foot
 
-bindsym $mod+d exec env XDG_DATA_DIRS=$HOME/.config/fuzzel fuzzel
+bindsym $mod+a exec env XDG_DATA_DIRS=$HOME/.config/fuzzel fuzzel
 
 bindsym $mod+BackSpace mode "exit"; exec swaynag -t warning -m 'Do you really want to exit?' -B 'Yes' 'swaymsg exit' -s 'Cancel'
 
