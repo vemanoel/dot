@@ -6,13 +6,13 @@ set $down j
 set $up k
 set $right l
 
-set $font_name Fira Code
-
 set $white #FFFFFF
 set $dark_gray #363A3F
 set $light_gray #A0A0A0
 set $almost_black #272A2D
 set $transparent #00000000
+
+set $font_name Fira Code
 
 bar {
 	font pango:$font_name Regular 10
@@ -28,23 +28,6 @@ bar {
 }
 
 font pango:$font_name Regular 10
-
-output * mode 1920x1080@75Hz
-output * bg $dark_gray solid_color
-
-input * {
-    xkb_layout "us"
-    xkb_variant "intl"
-}
-
-input type:keyboard {
-    repeat_delay 200
-    repeat_rate 50
-}
-
-exec mako
-
-exec wlsunset -S 05:00 -s 19:00 -t 4200
 
 gaps top 0
 gaps inner 5
@@ -64,6 +47,22 @@ default_border pixel 1
 floating_modifier $mod inverse
 
 bindsym --whole-window button2 nop
+
+output * mode 1920x1080@75Hz
+output * bg $dark_gray solid_color
+
+input * {
+    xkb_layout "us"
+    xkb_variant "intl"
+}
+
+input type:keyboard {
+    repeat_delay 200
+    repeat_rate 50
+}
+
+exec mako
+exec wlsunset -S 05:00 -s 19:00 -t 4200
 
 bindsym $mod+Return exec foot
 
