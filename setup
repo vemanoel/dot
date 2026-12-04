@@ -11,6 +11,7 @@ sudo pacman -Syu --needed --noconfirm \
 	grim slurp \
 	vim \
 	git \
+	pixi \
 	swayimg mpv \
 	foot \
 	nnn \
