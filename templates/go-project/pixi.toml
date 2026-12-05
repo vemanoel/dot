@@ -17,5 +17,5 @@ run = "go run main.go"
 
 build = {
     args = ["out"],
-    cmd = "go build -ldflags '-s -w' -trimpath -o {{ out }} main.go",
+    cmd = "go build -ldflags '-s -w' -trimpath -o {{ out }}",
 }
