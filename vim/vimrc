@@ -20,7 +20,7 @@ set nostartofline
 filetype indent on
 
 set list
-set listchars=tab:│\
+set listchars=tab:│·
 
 syntax enable
 set background=dark
