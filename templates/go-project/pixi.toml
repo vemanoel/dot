@@ -1,62 +1,17 @@
 [workspace]
 name = "project"
-channels = [
-    "conda-forge",
-]
-platforms = [
-    "osx-64",
-    "osx-arm64",
-    "win-64",
-    "win-arm64",
-    "linux-64",
-    "linux-aarch64",
-]
+channels = ["conda-forge"]
+platforms = ["osx-64", "osx-arm64", "win-64", "win-arm64", "linux-64"]
 
 [dependencies]
 go = "==1.27.4"
 
 [tasks]
-init = "go mod tidy"
+tidy = "go mod tidy"
 
 run = "go run main.go"
 
-build-linux_amd64 = {
-    env = { GOOS = "linux", GOARCH = "amd64" }
-    cmd = "go build -ldflags '-s -w' -trimpath -o bin/linux_amd64 main.go",
-}
-
-build-linux_arm64 = {
-    env = { GOOS = "linux", GOARCH = "arm64" }
-    cmd = "go build -ldflags '-s -w' -trimpath -o bin/linux_arm64 main.go",
-}
-
-build-darwin_amd64 = {
-    env = { GOOS = "darwin", GOARCH = "amd64" }
-    cmd = "go build -ldflags '-s -w' -trimpath -o bin/darwin_amd64 main.go",
-}
-
-build-darwin_arm64 = {
-    env = { GOOS = "darwin", GOARCH = "arm64" }
-    cmd = "go build -ldflags '-s -w' -trimpath -o bin/darwin_arm64 main.go",
-}
-
-build-windows_amd64 = {
-    env = { GOOS = "windows", GOARCH = "amd64" }
-    cmd = "go build -ldflags '-s -w' -trimpath -o bin/windows_amd64.exe main.go",
-}
-
-build-windows_arm64 = {
-    env = { GOOS = "windows", GOARCH = "arm64" }
-    cmd = "go build -ldflags '-s -w' -trimpath -o bin/windows_arm64.exe main.go",
-}
-
-build-all = {
-    depends-on = [
-        "build-linux_amd64",
-        "build-linux_arm64",
-        "build-darwin_amd64",
-        "build-darwin_arm64",
-        "build-windows_amd64",
-        "build-windows_arm64",
-    ],
+build = {
+    args = ["out"],
+    cmd = "go build -ldflags '-s -w' -trimpath -o {{ out }} main.go",
 }
