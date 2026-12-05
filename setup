@@ -6,6 +6,7 @@ sudo pacman -Syu --needed --noconfirm \
 	mako libnotify \
 	wlsunset \
 	playerctl \
+	fuse2 \
 	pipewire pipewire-pulse wireplumber \
 	fuzzel \
 	grim slurp \
