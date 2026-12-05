@@ -1,8 +1,5 @@
-let g:loaded_matchparen = 1
-
-let g:netrw_banner = 0
-
-let &fillchars = 'eob: '
+set exrc
+set secure
 
 set number
 
@@ -35,6 +32,12 @@ let &t_SI .= "\e[2 q"
 let &t_SR .= "\e[2 q"
 let &t_EI .= "\e[2 q"
 let &t_te .= "\e[0 q"
+
+let g:loaded_matchparen = 1
+
+let g:netrw_banner = 0
+
+let &fillchars = 'eob: '
 
 function! TrimTrailingWhitespace()
     let l:view = winsaveview()
