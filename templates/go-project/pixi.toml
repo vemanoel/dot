@@ -11,8 +11,6 @@ platforms = [
 go = "==1.27.4"
 
 [tasks]
-tidy = "go mod tidy"
-
 run = "go run ."
 
 build = {
