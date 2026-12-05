@@ -11,7 +11,7 @@ platforms = [
 ]
 
 [dependencies]
-nodejs = "==26.14.0"
+nodejs = "==26.13.1"
 
 [tasks]
 run = "go run ."
