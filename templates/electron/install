@@ -2,9 +2,9 @@
 
 working_dir=$(mktemp -d)
 cd $working_dir
-curl -sSfLO https://github.com/vemanoel/alexandria/releases/latest/download/Alexandria.tar.gz
-tar -xvzf Alexandria.tar.gz
+curl -sSfLO https://github.com/vemanoel/alexandria/releases/latest/download/alexandria.tar.gz
+tar -xvzf alexandria.tar.gz
 mkdir -p $HOME/.local/opt
-rm -rf $HOME/.local/opt/Alexandria
-mv Alexandria $HOME/.local/opt
+rm -rf $HOME/.local/opt/alexandria
+mv alexandria $HOME/.local/opt
 rm -r $working_dir
