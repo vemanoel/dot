@@ -39,7 +39,9 @@ case "$1" in
         sudo ln -sfn /usr/opt/alexandria/alexandria/resources/alexandria.desktop /usr/local/share/applications/alexandria.desktop
         rm --dir $WORKING_DIR
     *)
-        echo "usage: curl -fsSL https://raw.githubusercontent.com/vemanoel/alexandria/main/setup | bash -s -- --install | --uninstall"
+        printf '%s\n' "usage:"
+        printf '%s\n' "      curl -fsSL https://raw.githubusercontent.com/vemanoel/alexandria/main/setup | sh -s -- --install"
+        printf '%s\n' "      curl -fsSL https://raw.githubusercontent.com/vemanoel/alexandria/main/setup | sh -s -- --uninstall"
         exit 1
         ;;
 esac
