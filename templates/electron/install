@@ -7,7 +7,7 @@ fi
 
 case $(uname -m) in
     x86_64)
-        ARCH=x86_64
+        ARCH=x64
         ;;
     arm64|aarch64*)
         ARCH=arm64
@@ -20,12 +20,10 @@ esac
 
 WORKING_DIR=$(mktemp -d)
 cd $WORKING_DIR
-curl -fLo alexandria.AppImage https://github.com/vemanoel/alexandria/releases/latest/download/alexandria-${ARCH}.AppImage
-chmod +x alexandria.AppImage
-./alexandria.AppImage --appimage-extract alexandria.png
-./alexandria.AppImage --appimage-extract alexandria.desktop
-sudo mkdir -p /usr/local/bin /usr/local/share/applications /usr/local/share/icons
-sudo mv --force alexandria.AppImage /usr/local/bin
-sudo mv --force alexandria.png /usr/local/share/icons
-sudo mv --force alexandria.desktop /usr/local/share/applications
+curl -fLo alexandria.tar.gz https://github.com/vemanoel/alexandria/releases/latest/download/alexandria-${ARCH}.tar.gz
+tar -xzf alexandria-${ARCH}.tar.gz
+sudo mkdir -p /usr/opt /usr/local/bin /usr/local/share/applications
+sudo mv alexandria-${ARCH} /usr/opt/alexandria
+sudo ln -sfn /usr/opt/alexandria/alexandria /usr/local/bin/alexandria
+sudo ln -sfn /usr/opt/alexandria/alexandria/resources/alexandria.desktop /usr/local/share/applications/alexandria.desktop
 rm --dir $WORKING_DIR
