@@ -11,7 +11,6 @@ case "$1" in
             printf "unsupported OS: $(uname -s)\n"
             exit 1
         fi
-
         case $(uname -m) in
             x86_64)
                 ARCH=x64
@@ -24,7 +23,6 @@ case "$1" in
                 exit 1
                 ;;
         esac
-
         WORKING_DIR=$(mktemp -d)
         cd $WORKING_DIR
         curl -fLo alexandria.tar.gz https://github.com/vemanoel/alexandria/releases/latest/download/alexandria-${ARCH}.tar.gz
