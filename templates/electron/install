@@ -22,7 +22,7 @@ WORKING_DIR=$(mktemp -d)
 
 cd $WORKING_DIR
 
-curl -fL -o alexandria.AppImage https://github.com/vemanoel/alexandria/releases/latest/download/alexandria-${ARCH}.AppImage
+curl -fLo alexandria.AppImage https://github.com/vemanoel/alexandria/releases/latest/download/alexandria-${ARCH}.AppImage
 ./alexandria.AppImage --appimage-extract alexandria.png
 ./alexandria.AppImage --appimage-extract alexandria.desktop
 
