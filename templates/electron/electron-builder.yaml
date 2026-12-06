@@ -8,6 +8,9 @@ linux:
   target:
     - target: tar.gz
       arch: [x64, arm64]
+  extraResources:
+    - from: resources/icon.png
+      to: alexandria.png
   compression: maximum
 files:
   - '!src/*'
