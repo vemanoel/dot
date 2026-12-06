@@ -2,13 +2,10 @@
 
 case "$1" in
     --uninstall)
+        rm -rf $HOME/.config/alexandria
         sudo rm -rf /usr/opt/alexandria
         sudo rm -f /usr/local/bin/alexandria
         sudo rm -f /usr/local/share/applications/alexandria.desktop
-
-        sudo rm -rf "$APP_DIR"
-        sudo rm -f "$BIN_LINK"
-        sudo rm -f "$DESKTOP_LINK"
     --install)
         if [ $(uname -s) != "Linux" ]; then
             echo "unsupported OS: $(uname -s)"
