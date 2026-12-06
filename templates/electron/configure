@@ -6,7 +6,7 @@ case "$1" in
         sudo rm -rf /usr/opt/alexandria
         sudo rm -f /usr/local/bin/alexandria
         sudo rm -f /usr/local/share/applications/alexandria.desktop
-    --install)
+    --install|--update)
         if [ $(uname -s) != "Linux" ]; then
             printf "unsupported OS: $(uname -s)\n"
             exit 1
@@ -35,8 +35,8 @@ case "$1" in
         rm --dir $WORKING_DIR
     *)
         printf "usage:\n"
-        printf "      curl -fsSL https://raw.githubusercontent.com/vemanoel/alexandria/main/setup | sh -s -- --install\n"
-        printf "      curl -fsSL https://raw.githubusercontent.com/vemanoel/alexandria/main/setup | sh -s -- --uninstall\n"
+        printf "      curl -fsSL https://raw.githubusercontent.com/vemanoel/alexandria/main/configure | sh -s -- --install\n"
+        printf "      curl -fsSL https://raw.githubusercontent.com/vemanoel/alexandria/main/configure | sh -s -- --uninstall\n"
         exit 1
         ;;
 esac
