@@ -1,5 +1,42 @@
 #!/usr/bin/env sh
 
+ALEXANDRIA_EXECUTABLE_NAME=${ALEXANDRIA_EXECUTABLE_NAME:alexandria}
+ALEXANDRIA_BUNDLE_DIR=${ALEXANDRIA_BUNDLE_DIR:-/opt}
+ALEXANDRIA_EXECUTABLE_SYMLINK_DIR=${ALEXANDRIA_EXECUTABLE_SYMLINK_DIR:-/usr/local/bin}
+ALEXANDRIA_ICON_SYMLINK_DIR=${ALEXANDRIA_ICON_SYMLINK_DIR:-/usr/local/share/icons}
+ALEXANDRIA_DESKTOP_SYMLINK_DIR=${ALEXANDRIA_DESKTOP_SYMLINK_DIR:-/usr/local/share/applications}
+
+if [ $(uname -s) != 'Linux' ]; then
+    printf '%s\n' 'unsupported OS: $(uname -s)'
+    exit 1
+fi
+
+case $(uname -m) in
+    x86_64)
+        ARCH=x64
+        ;;
+    arm64|aarch64*)
+        ARCH=arm64
+        ;;
+    *)
+        printf '%s\n' 'unsupported architecture: $(uname -m)'
+        exit 1
+        ;;
+esac
+
+WORKING_DIR=$(mktemp -d)
+trap 'rm -rf $WORKING_DIR' 0
+trap 'exit 1' HUP INT TERM
+cd $WORKING_DIR
+curl -fLo alexandria.tar.gz https://github.com/vemanoel/alexandria/releases/latest/download/alexandria-${ARCH}.tar.gz
+tar -xzf alexandria-${ARCH}.tar.gz
+sudo mkdir -p $ALEXANDRIA_BUNDLE_DIR $ALEXANDRIA_EXECUTABLE_DIR $ALEXANDRIA_ICON_DIR $ALEXANDRIA_DESKTOP_DIR
+sudo rm -rf $ALEXANDRIA_BUNDLE_DIR/alexandria
+sudo mv alexandria-${ARCH} $ALEXANDRIA_BUNDLE_DIR/alexandria
+sudo ln -sfn $ALEXANDRIA_BUNDLE_DIR/alexandria/alexandria $ALEXANDRIA_EXECUTABLE_DIR/$ALEXANDRIA_EXECUTABLE_NAME
+sudo ln -sfn $ALEXANDRIA_BUNDLE_DIR/resources/alexandria.png $ALEXANDRIA_ICON_DIR/alexandria.png
+sudo ln -sfn $ALEXANDRIA_BUNDLE_DIR/resources/alexandria.desktop $ALEXANDRIA_DESKTOP_DIR/alexandria.desktop
+
 case $1 in
     uninstall)
         rm -rf $HOME/.config/alexandria
@@ -29,11 +66,12 @@ case $1 in
         cd $WORKING_DIR
         curl -fLo alexandria.tar.gz https://github.com/vemanoel/alexandria/releases/latest/download/alexandria-${ARCH}.tar.gz
         tar -xzf alexandria-${ARCH}.tar.gz
-        sudo mkdir -p /usr/opt /usr/local/bin /usr/local/share/applications
-        sudo rm -rf /usr/opt/alexandria
-        sudo mv alexandria-${ARCH} /usr/opt/alexandria
-        sudo ln -sfn /usr/opt/alexandria/alexandria /usr/local/bin/alexandria
-        sudo ln -sfn /usr/opt/alexandria/alexandria/resources/alexandria.desktop /usr/local/share/applications/alexandria.desktop
+        sudo mkdir -p $ALEXANDRIA_BUNDLE_DIR $ALEXANDRIA_EXECUTABLE_DIR $ALEXANDRIA_ICON_DIR $ALEXANDRIA_DESKTOP_DIR
+        sudo rm -rf $ALEXANDRIA_BUNDLE_DIR/alexandria
+        sudo mv alexandria-${ARCH} $ALEXANDRIA_BUNDLE_DIR/alexandria
+        sudo ln -sfn $ALEXANDRIA_BUNDLE_DIR/alexandria/alexandria $ALEXANDRIA_EXECUTABLE_DIR/$ALEXANDRIA_EXECUTABLE_NAME
+        sudo ln -sfn $ALEXANDRIA_BUNDLE_DIR/resources/alexandria.png $ALEXANDRIA_ICON_DIR/alexandria.png
+        sudo ln -sfn $ALEXANDRIA_BUNDLE_DIR/resources/alexandria.desktop $ALEXANDRIA_DESKTOP_DIR/alexandria.desktop
         ;;
     *)
         printf '%s\n' 'usage:'
