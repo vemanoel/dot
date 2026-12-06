@@ -8,7 +8,7 @@ case "$1" in
         sudo rm -f /usr/local/share/applications/alexandria.desktop
     --install)
         if [ $(uname -s) != "Linux" ]; then
-            echo "unsupported OS: $(uname -s)"
+            printf "unsupported OS: $(uname -s)\n"
             exit 1
         fi
 
@@ -20,7 +20,7 @@ case "$1" in
                 ARCH=arm64
                 ;;
             *)
-                echo "unsupported architecture: $(uname -m)"
+                printf "unsupported architecture: $(uname -m)\n"
                 exit 1
                 ;;
         esac
