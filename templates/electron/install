@@ -1,10 +1,5 @@
 #!/usr/bin/env sh
 
-ALEXANDRIA_BUNDLE_DIR=${ALEXANDRIA_BUNDLE_DIR:-/opt}
-ALEXANDRIA_EXECUTABLE_NAME=${ALEXANDRIA_EXECUTABLE_NAME:-alexandria}
-ALEXANDRIA_EXECUTABLE_DIR=${ALEXANDRIA_EXECUTABLE_DIR:-/usr/local/bin}
-ALEXANDRIA_DESKTOP_DIR=${ALEXANDRIA_DESKTOP_DIR:-/usr/local/share/applications}
-
 if [ $(uname -s) != 'Linux' ]; then
     printf '%s\n' 'unsupported OS: $(uname -s)'
     exit 1
@@ -28,23 +23,29 @@ trap 'rm -rf $WORKING_DIR' 0
 trap 'exit 1' HUP INT TERM
 cd $WORKING_DIR
 
-curl -fLo alexandria.tar.gz https://github.com/vemanoel/alexandria/releases/latest/download/alexandria-${ARCH}.tar.gz
-tar -xzf alexandria-${ARCH}.tar.gz
+curl -sSfLO https://github.com/vemanoel/alexandria/releases/latest/download/alexandria-${ARCH}.tar.gz
+sudo tar -xzf alexandria-${ARCH}.tar.gz
+sudo mkdir -p /opt
+sudo rm -rf /opt/alexandria
+sudo mv alexandria-${ARCH} /opt/alexandria
 
-mkdir -p $ALEXANDRIA_BUNDLE_DIR $ALEXANDRIA_EXECUTABLE_DIR $ALEXANDRIA_DESKTOP_DIR
-
-rm -rf $ALEXANDRIA_BUNDLE_DIR/alexandria
-mv alexandria-${ARCH} $ALEXANDRIA_BUNDLE_DIR/alexandria
-
-cat <<EOF | tee $ALEXANDRIA_DESKTOP_DIR/alexandria.desktop > /dev/null
+sudo mkdir -p /usr/local/share/applications
+cat <<EOF | sudo tee /usr/local/share/applications/alexandria.desktop > /dev/null
 [Desktop Entry]
-Name=Alexandria
+Version=1.0
 Type=Application
-Icon=$ALEXANDRIA_BUNDLE_DIR/alexandria/resources/alexandria.png
-Exec=$ALEXANDRIA_BUNDLE_DIR/alexandria/alexandria
+Name=Alexandria
+GenericName=Book and Comic Reader
+Comment=Read digital books, comics and documents
+Icon=/opt/alexandria/resources/alexandria.png
+Exec=/opt/alexandria/alexandria %U
 Terminal=false
 StartupNotify=true
-Categories=Utility;
+DBusActivatable=false
+Categories=Office;Viewer;
+Keywords=alexandria;books;comics;manga;pdf;epub;cbr,cbz;reader;
+MimeType=application/pdf;application/epub+zip;application/vnd.comicbook-rar;application/vnd.comicbook+zip;
 EOF
 
-ln -sfn $ALEXANDRIA_BUNDLE_DIR/alexandria/alexandria $ALEXANDRIA_EXECUTABLE_DIR/$ALEXANDRIA_EXECUTABLE_NAME
+sudo mkdir -p /usr/local/bin
+sudo ln -sfn /opt/alexandria/alexandria /usr/local/bin/alexandria
