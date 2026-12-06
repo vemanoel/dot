@@ -2,8 +2,6 @@
 
 case "$1" in
     --uninstall)
-        echo "uninstalling alexandria..."
-
         sudo rm -rf /usr/opt/alexandria
         sudo rm -f /usr/local/bin/alexandria
         sudo rm -f /usr/local/share/applications/alexandria.desktop
@@ -11,10 +9,6 @@ case "$1" in
         sudo rm -rf "$APP_DIR"
         sudo rm -f "$BIN_LINK"
         sudo rm -f "$DESKTOP_LINK"
-
-        echo "alexandria successfully uninstalled!"
-
-        exit 0
     --install)
         if [ $(uname -s) != "Linux" ]; then
             echo "unsupported OS: $(uname -s)"
@@ -44,4 +38,8 @@ case "$1" in
         sudo ln -sfn /usr/opt/alexandria/alexandria /usr/local/bin/alexandria
         sudo ln -sfn /usr/opt/alexandria/alexandria/resources/alexandria.desktop /usr/local/share/applications/alexandria.desktop
         rm --dir $WORKING_DIR
+    *)
+        echo "usage: curl -fsSL https://raw.githubusercontent.com/vemanoel/alexandria/main/setup | bash -s -- --install | --uninstall"
+        exit 1
+        ;;
 esac
