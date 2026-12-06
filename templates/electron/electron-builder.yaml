@@ -1,0 +1,19 @@
+productName: project
+appId: com.project.app
+directories:
+  output: dist
+  buildResources: resources
+linux:
+  artifactName: ${name}-${arch}.${ext}
+  target:
+    - target: tar.gz
+      arch: [x64, arm64]
+  compression: maximum
+files:
+  - '!src/*'
+  - '!README.md'
+  - '!electron.vite.config.js'
+publish:
+  provider: github
+  owner: vemanoel
+  repo: project
