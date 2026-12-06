@@ -1,5 +1,5 @@
 [Desktop Entry]
 Type=Application
 Name=calc
-Exec=foot -e bc --mathlib --quiet
+Exec=foot -T 'calculator' -e bc --mathlib --quiet
 Terminal=false
