@@ -19,17 +19,13 @@ case $(uname -m) in
 esac
 
 WORKING_DIR=$(mktemp -d)
-
 cd $WORKING_DIR
-
 curl -fLo alexandria.AppImage https://github.com/vemanoel/alexandria/releases/latest/download/alexandria-${ARCH}.AppImage
+chmod +x alexandria.AppImage
 ./alexandria.AppImage --appimage-extract alexandria.png
 ./alexandria.AppImage --appimage-extract alexandria.desktop
-
 sudo mkdir -p /usr/local/bin /usr/local/share/applications /usr/local/share/icons
-
 sudo mv --force alexandria.AppImage /usr/local/bin
 sudo mv --force alexandria.png /usr/local/share/icons
 sudo mv --force alexandria.desktop /usr/local/share/applications
-
 rm --dir $WORKING_DIR
