@@ -1,16 +1,17 @@
 #!/usr/bin/env sh
 
-case "$1" in
-    --uninstall)
+case $1 in
+    uninstall)
         rm -rf $HOME/.config/alexandria
         sudo rm -rf /usr/opt/alexandria
         sudo rm -f /usr/local/bin/alexandria
         sudo rm -f /usr/local/share/applications/alexandria.desktop
-    --install|--update)
-        if [ $(uname -s) != "Linux" ]; then
-            printf "unsupported OS: $(uname -s)\n"
+    install|update)
+        if [ $(uname -s) != 'Linux' ]; then
+            printf '%s\n' 'unsupported OS: $(uname -s)'
             exit 1
         fi
+        ;;
         case $(uname -m) in
             x86_64)
                 ARCH=x64
@@ -19,11 +20,13 @@ case "$1" in
                 ARCH=arm64
                 ;;
             *)
-                printf "unsupported architecture: $(uname -m)\n"
+                printf '%s\n' 'unsupported architecture: $(uname -m)'
                 exit 1
                 ;;
         esac
         WORKING_DIR=$(mktemp -d)
+        trap 'rm -rf $WORKING_DIR' 0
+        trap 'exit 1' HUP INT TERM
         cd $WORKING_DIR
         curl -fLo alexandria.tar.gz https://github.com/vemanoel/alexandria/releases/latest/download/alexandria-${ARCH}.tar.gz
         tar -xzf alexandria-${ARCH}.tar.gz
@@ -32,11 +35,12 @@ case "$1" in
         sudo mv alexandria-${ARCH} /usr/opt/alexandria
         sudo ln -sfn /usr/opt/alexandria/alexandria /usr/local/bin/alexandria
         sudo ln -sfn /usr/opt/alexandria/alexandria/resources/alexandria.desktop /usr/local/share/applications/alexandria.desktop
-        rm --dir $WORKING_DIR
+        ;;
     *)
-        printf "usage:\n"
-        printf "      curl -fsSL https://raw.githubusercontent.com/vemanoel/alexandria/main/configure | sh -s -- --install\n"
-        printf "      curl -fsSL https://raw.githubusercontent.com/vemanoel/alexandria/main/configure | sh -s -- --uninstall\n"
+        printf '%s\n' 'usage:'
+        printf '%s\n' '      curl -fsSL https://raw.githubusercontent.com/vemanoel/alexandria/main/configure | sh -s -- install'
+        printf '%s\n' '      curl -fsSL https://raw.githubusercontent.com/vemanoel/alexandria/main/configure | sh -s -- update'
+        printf '%s\n' '      curl -fsSL https://raw.githubusercontent.com/vemanoel/alexandria/main/configure | sh -s -- uninstall'
         exit 1
         ;;
 esac
