@@ -1,29 +1,47 @@
 #!/usr/bin/env sh
 
-if [ $(uname -s) != "Linux" ]; then
-    echo "unsupported OS: $(uname -s)"
-    exit 1
-fi
+case "$1" in
+    --uninstall)
+        echo "uninstalling alexandria..."
 
-case $(uname -m) in
-    x86_64)
-        ARCH=x64
-        ;;
-    arm64|aarch64*)
-        ARCH=arm64
-        ;;
-    *)
-        echo "unsupported architecture: $(uname -m)"
-        exit 1
-        ;;
+        sudo rm -rf /usr/opt/alexandria
+        sudo rm -f /usr/local/bin/alexandria
+        sudo rm -f /usr/local/share/applications/alexandria.desktop
+
+        sudo rm -rf "$APP_DIR"
+        sudo rm -f "$BIN_LINK"
+        sudo rm -f "$DESKTOP_LINK"
+
+        echo "alexandria successfully uninstalled!"
+
+        exit 0
+    --install)
+        if [ $(uname -s) != "Linux" ]; then
+            echo "unsupported OS: $(uname -s)"
+            exit 1
+        fi
+
+        case $(uname -m) in
+            x86_64)
+                ARCH=x64
+                ;;
+            arm64|aarch64*)
+                ARCH=arm64
+                ;;
+            *)
+                echo "unsupported architecture: $(uname -m)"
+                exit 1
+                ;;
+        esac
+
+        WORKING_DIR=$(mktemp -d)
+        cd $WORKING_DIR
+        curl -fLo alexandria.tar.gz https://github.com/vemanoel/alexandria/releases/latest/download/alexandria-${ARCH}.tar.gz
+        tar -xzf alexandria-${ARCH}.tar.gz
+        sudo mkdir -p /usr/opt /usr/local/bin /usr/local/share/applications
+        sudo rm -rf /usr/opt/alexandria
+        sudo mv alexandria-${ARCH} /usr/opt/alexandria
+        sudo ln -sfn /usr/opt/alexandria/alexandria /usr/local/bin/alexandria
+        sudo ln -sfn /usr/opt/alexandria/alexandria/resources/alexandria.desktop /usr/local/share/applications/alexandria.desktop
+        rm --dir $WORKING_DIR
 esac
-
-WORKING_DIR=$(mktemp -d)
-cd $WORKING_DIR
-curl -fLo alexandria.tar.gz https://github.com/vemanoel/alexandria/releases/latest/download/alexandria-${ARCH}.tar.gz
-tar -xzf alexandria-${ARCH}.tar.gz
-sudo mkdir -p /usr/opt /usr/local/bin /usr/local/share/applications
-sudo mv alexandria-${ARCH} /usr/opt/alexandria
-sudo ln -sfn /usr/opt/alexandria/alexandria /usr/local/bin/alexandria
-sudo ln -sfn /usr/opt/alexandria/alexandria/resources/alexandria.desktop /usr/local/share/applications/alexandria.desktop
-rm --dir $WORKING_DIR
