@@ -9,9 +9,9 @@ sudo pacman -Syu --needed --noconfirm \
 	pipewire pipewire-pulse wireplumber \
 	fuzzel \
 	grim slurp \
-	vim git zig go nodejs npm pixi \
 	swayimg mpv \
 	foot \
+	vim git zig go nodejs npm pixi \
 	nnn \
 	ttf-fira-code \
 	bc \
